@@ -108,6 +108,10 @@ paletteCommands:
     title: 🔮  Fable
     description: Creates a blank Fable mission in a new window
     command: agenc mission new --blank --model fable
+  processInbox:
+    title: 📬  Process Inbox
+    description: Start a Fable mission that processes the Todoist inbox
+    command: agenc mission new --blank --model fable --prompt "Let's process my inbox."
   refine:
     title: 👨‍🔬 Refine
     description: Launch an Adjutant mission to refine lessons from the current mission
