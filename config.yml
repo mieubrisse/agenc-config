@@ -107,11 +107,11 @@ paletteCommands:
   fable:
     title: 🔮  Fable
     description: Creates a blank Fable mission in a new window
-    command: agenc mission new --blank --model fable
+    command: agenc mission new --blank -- --model fable
   processInbox:
     title: 📬  Process Inbox
     description: Start a Fable mission that processes the Todoist inbox
-    command: agenc mission new --blank --model fable --prompt "Let's process my inbox."
+    command: agenc mission new --blank --prompt "Let's process my inbox." -- --model fable
   refine:
     title: 👨‍🔬 Refine
     description: Launch an Adjutant mission to refine lessons from the current mission
@@ -121,7 +121,9 @@ paletteCommands:
     description: Start a journalling-only reflection session on the day
     command: "agenc mission new --blank --env REFLECTION_SESSION=1 --prompt \"It's reflection time — let's review my day. Invoke /end-of-day-review and follow it.\" -- --append-system-prompt \"$(cat $HOME/app/dotfiles/claude/reflection-system-prompt.md)\""
 tmuxWindowTitle: {}
-defaultModel: opus
+claudeArgs:
+  - --model
+  - opus
 sleepMode:
   windows:
   - days:
