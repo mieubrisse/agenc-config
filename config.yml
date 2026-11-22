@@ -96,6 +96,11 @@ crons:
     prompt: You were spawned by the hn-daily-pull cron. Invoke the /hacker-news-daily-pull skill and follow it end-to-end.
     description: Nightly Hacker News personalized digest, posted as an AgenC notification
     notificationsEnabled: false
+  verify-claude-ai-connector-gating:
+    id: 3c373f41-26db-4bac-9048-09c0f619a603
+    schedule: 37 5 18 * *
+    prompt: Invoke the /verify-claude-ai-connector-gating skill to audit every live claude.ai connector against the gating decisions recorded in claude/settings.json. Stay silent on a clean result; post an AgenC notification on findings or anything blocking a clean check (see the skill's Fail Loudly section).
+    description: Monthly audit that every live claude.ai connector has a gating decision recorded (allow, deny, or the //claude-ai-connector-gating note in claude/settings.json). Posts a notification only when action is needed. Wired by KEV-259.
   verify-workspace-mcp-denylist:
     id: bf6eac47-da15-4d70-b0bf-58c7798e48ad
     schedule: 11 5 17 * *
@@ -107,11 +112,11 @@ paletteCommands:
   fable:
     title: 🔮  Fable
     description: Creates a blank Fable mission in a new window
-    command: agenc mission new --blank -- --model fable
+    command: "agenc mission new --blank -- --model fable"
   processInbox:
     title: 📬  Process Inbox
     description: Start a Fable mission that processes the Todoist inbox
-    command: agenc mission new --blank --prompt "Let's process my inbox." -- --model fable
+    command: "agenc mission new --blank --prompt \"Let's process my inbox.\" -- --model fable"
   refine:
     title: 👨‍🔬 Refine
     description: Launch an Adjutant mission to refine lessons from the current mission
@@ -122,8 +127,8 @@ paletteCommands:
     command: "agenc mission new --blank --env REFLECTION_SESSION=1 --prompt \"It's reflection time — let's review my day. Invoke /end-of-day-review and follow it.\" -- --append-system-prompt \"$(cat $HOME/app/dotfiles/claude/reflection-system-prompt.md)\""
 tmuxWindowTitle: {}
 claudeArgs:
-  - --model
-  - opus
+- --model
+- opus
 sleepMode:
   windows:
   - days:
