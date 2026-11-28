@@ -46,6 +46,9 @@ repoConfig:
   github.com/mieubrisse/saas-template:
     emoji: 📄
     title: SaaS Template
+  github.com/mieubrisse/study-bank:
+    title: Study bank
+    description: "Overclock spaced-repetition game: card bank, validator and page source"
   github.com/mieubrisse/substack-sovereign:
     emoji: 👑
     title: Substack Sovereign
