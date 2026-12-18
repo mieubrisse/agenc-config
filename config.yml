@@ -62,13 +62,6 @@ repoConfig:
     emoji: 💰
     title: YNAB MCP Server
     description: Kevin's fork of the YNAB MCP server. Pass-through server exposing his YNAB budget to agents; the local clone at ~/app/ynab-mcp is the version pin used by ynab-assistant missions.
-crons:
-  exobrain-update:
-    id: 4d6b9cbe-30f5-4415-bab3-9870a187ffcd
-    schedule: 0 23 * * 4
-    prompt: You were spawned by the exobrain-update cron. Invoke /exobrain-update and follow it end-to-end.
-    description: Nightly autonomous email to Yannik Zimmermann summarizing Kevin's automation / Claude-config developments since the last send. Skill owns the full pipeline incl. a two-redactor convergence gate; fails safe (notification, no send) on any redaction veto.
-    notificationsEnabled: false
 paletteCommands:
   copyMissionUuid:
     tmuxKeybinding: -n C-,
